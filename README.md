@@ -3,7 +3,7 @@
 <img src="assets/banner.svg" alt="Academic Humanizer: personalized editing for AI-assisted academic drafts, keeping your voice and every claim, number, and citation intact" width="860">
 
 [![license](https://img.shields.io/badge/license-MIT-2f8f57?style=flat-square)](LICENSE)
-&nbsp;![version](https://img.shields.io/badge/version-0.3.2-2f8f57?style=flat-square)
+&nbsp;![version](https://img.shields.io/badge/version-0.4.0-2f8f57?style=flat-square)
 &nbsp;![skill](https://img.shields.io/badge/skill-papers_and_grant_proposals-1c1a15?style=flat-square)
 &nbsp;![built by](https://img.shields.io/badge/built_by-NSF,_CAREER,_NIH_R01-555?style=flat-square)
 
@@ -72,6 +72,10 @@ example, an NIH Specific Aims page, and a funded NSF CAREER summary.
   definitions, symbols, and every citation. It doesn't change a number or a reference.
 - **Has a separate mode for grant proposals (NSF, NIH):** it keeps the vision a paper would trim, and
   spends most of the effort on the first pages, since that's what reviewers score.
+- **Can draw the research model (optional):** after the text pass it offers a figure of the stated
+  constructs and hypotheses, drawn with [open-diagram](https://github.com/lukendeasy/open-diagram), which
+  checks its own layout. Only hypotheses the manuscript states go in; see
+  [`examples/research-model.json`](examples/research-model.json).
 
 ## Install
 
@@ -98,9 +102,9 @@ personalized, not a one-size-fits-all filter.
 
 ## How it works
 
-Six layers: general AI-tell catalog → academic-specific tells → preserve scholarly conventions →
+Seven layers: general AI-tell catalog → academic-specific tells → preserve scholarly conventions →
 claim↔evidence matching → voice/venue calibration → funding-proposal mode (NSF/NIH structure,
-first-page primacy, claim↔feasibility). The audit→rewrite loop is defined in [`SKILL.md`](SKILL.md).
+first-page primacy, claim↔feasibility) → an optional research-model figure (open-diagram). The audit→rewrite loop is defined in [`SKILL.md`](SKILL.md).
 
 ## References
 

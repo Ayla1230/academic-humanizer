@@ -1,15 +1,16 @@
 ---
 name: academic-humanizer
-version: 0.3.3
+version: 0.4.0
 description: |
   Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and
   funding proposals (NSF Project Summary/Description, NIH Specific Aims): preserve scholarly
   conventions, match claims to evidence (and, for proposals, claims to feasibility), and match the
-  author's own voice. It never changes a number, result, or citation, and it is not for evading
-  AI-use disclosure. Use when editing AI-assisted academic prose or grant proposals.
+  author's own voice. Optionally draws a research-model figure of the stated hypotheses with
+  open-diagram. It never changes a number, result, or citation, and it is not for evading AI-use
+  disclosure. Use when editing AI-assisted academic prose or grant proposals.
 license: MIT
 compatibility: claude-code codex morphmind opencode
-allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion]
+allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion, Bash]
 ---
 
 # Academic Humanizer
@@ -44,6 +45,8 @@ verb is stronger than its evidence.**
 4. **Report**: cleaned text plus a short change log (patterns removed, claims softened or given evidence
    pointers, voice notes). Cover everything the original covered: if it had five paragraphs, so does the
    rewrite.
+5. **Figure (optional)**: if the manuscript states hypotheses or aims linking named constructs, offer a
+   research-model figure (Layer 7) and draw it only if the author agrees.
 
 ---
 
@@ -256,6 +259,57 @@ the gap for the author rather than papering over it.
 
 ---
 
+## Layer 7: Research-model figure (optional, with open-diagram)
+Many papers and proposals state constructs and hypotheses that a reviewer would grasp faster as one
+figure. After the text pass, if the manuscript has hypotheses, a research question, or aims linking named
+constructs, offer to draw a research-model figure with
+[open-diagram](https://github.com/lukendeasy/open-diagram). Draw only when the author agrees, and keep the
+figure under the same discipline as the text.
+
+### 7.1 What goes in the figure
+- **Only what the manuscript states.** Every construct, hypothesis label, sign, measure, sample, and period
+  comes from the text. Never add a path, moderator, control, or sign the author did not state. If the text
+  is ambiguous (e.g., the sign of a hypothesis), ask rather than guess.
+- **Hypotheses keep their labels and signs** exactly as written: `H1 (+)`, `H2 (−)`, `H1a (−) / H1b (+)`
+  for competing hypotheses.
+- **Measures are short:** a panel `sub` or tile `sub` names the operationalization in a few words
+  ("17 GRI disclosure scores", "net income / total assets"). Long definitions stay in the Methods.
+- **The figure matches the revised text.** If the text pass renamed a construct (e.g., "operating
+  performance" to "profitability"), the figure uses the new name.
+
+### 7.2 How to draw it
+1. Check the tool: `python3 -c "import open_diagram; print(open_diagram.__version__)"`; if missing or below
+   0.6.0, `pip install -U open-diagram`.
+2. Write the model as JSON (see [`examples/research-model.json`](examples/research-model.json)):
+   - `columns` read left to right: predictors (grouped by theory, e.g. "Pressure", "Inspection") ->
+     mediators, if any -> outcome. One panel per construct group; one tile per variable, with the
+     hypothesis in the tile's `sub`.
+   - Give the outcome panel `"tone": "dark"` and a moderator panel `"tone": "accent"`.
+   - Hypothesized paths are solid links labeled with the sign; measurement or "operationalized as" links
+     use `"kind": "planned"` (dotted). Set `"legend": false`, since the key's default words ("Data flows
+     today") do not fit a research model, and name the line kinds in
+     `"theme": {"link_labels": {"flow": "Hypothesized path", "planned": "Moderation"}}` so the
+     `describe` output reads correctly.
+3. Run `open-diagram check model.json` and fix every named problem until it reports
+   `0 layout problem(s)` (a label that "sits on" a panel usually needs a larger top-level `"gap"`, e.g. 170).
+4. Run `open-diagram draw model.json` (SVG always; PNG needs Chrome or Chromium, set `CHROME` to its path).
+   If the PNG step fails, the SVG is still written and can be screenshotted or inserted directly.
+5. Run `open-diagram describe model.json` and compare the description with the hypotheses section: every
+   hypothesis is present once, with the right sign and endpoints, and nothing else is.
+
+### 7.3 Known limits (tell the author)
+- **Moderation.** open-diagram links run panel to panel and cannot point at another link. Draw the
+  moderator as its own panel linked to the outcome with the label "moderates", and say in the report that
+  the conventional arrow onto the X -> Y path must be redrawn by hand (PowerPoint, TikZ) if the venue
+  expects it.
+- **Not a results figure.** The figure shows what was hypothesized, not what was supported. Do not mark
+  hypotheses as supported or rejected unless the author asks for a results version, and then take each
+  verdict from the paper's own tests.
+- **Unpublished work.** The figure files contain the author's model; save them locally and do not publish
+  or upload them anywhere unless the author asks.
+
 ## Output
 Return the cleaned text plus a short change report: patterns removed (by type), claims softened or given
 evidence pointers, and any voice/venue notes. Confirm that no number, equation, or citation was altered.
+If a research-model figure was drawn (Layer 7), give the paths of the SVG, PNG and JSON, list which
+hypotheses it shows, and note any limit from 7.3 that applies.
