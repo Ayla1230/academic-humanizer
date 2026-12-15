@@ -1,6 +1,6 @@
 ---
 name: academic-humanizer
-version: 0.5.2
+version: 0.5.3
 description: |
   Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and
   funding proposals (NSF Project Summary/Description, NIH Specific Aims): preserve scholarly
@@ -392,6 +392,21 @@ Sort every finding into one of two classes and label it in the log.
   length is the most common source of new errors: dropped commas, comparatives left without a referent
   ("smaller effects" with the threshold cut), "than" phrases that no longer fit every item in a list, and
   citations not updated after the reference list changed.
+
+### 8.7 Before suggesting an addition
+- **Check that the text does not already say it.** Search the whole manuscript, not only the section under
+  review, for the point you want to add. If it is there, cite the existing sentence instead of proposing a
+  new one; a duplicate wastes space and shows the author the reviewer did not read closely.
+- **Keep pre-planned and post hoc results apart.** Never place a post hoc result (an equivalence bound, an
+  exploratory test, a threshold chosen after seeing the data) in or next to a sentence that describes a
+  pre-specified analysis plan or registered hypotheses; the reader will take it as pre-specified. Prefer
+  the result the planned analysis already gives (for example its confidence interval) over a sharper post
+  hoc statistic.
+- **Respect the space budget.** Before proposing added words, check the remaining room against the venue's
+  page or word limit and say how many words the suggestion costs.
+- **Hedging that matches the evidence is not a style problem.** Before calling hedges too dense, check
+  whether each one corresponds to a specification or result that does not support a stronger claim. If it
+  does, leave it; removing it creates an over-claim.
 
 ## Output
 **Verdict first.** Open every report, review or answer to the author with a one-line verdict before any
