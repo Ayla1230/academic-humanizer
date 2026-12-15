@@ -1,6 +1,6 @@
 ---
 name: academic-humanizer
-version: 0.5.0
+version: 0.5.1
 description: |
   Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and
   funding proposals (NSF Project Summary/Description, NIH Specific Aims): preserve scholarly
@@ -373,6 +373,26 @@ decisions of the earlier layers.
   flag it in the log instead of editing.
 - Report every fix, and say so explicitly when the pass found nothing.
 
+### 8.6 Errors versus improvements, and when to stop
+Sort every finding into one of two classes and label it in the log.
+- **Errors: fix in every version, however late.** Grammar errors, internal contradictions (text vs text,
+  text vs tables, abstract vs body), and numbers or citations that do not match (a citation whose year or
+  suffix no longer matches the reference list, a statistic that differs between sections). An error is
+  never waived because the paper is "final", the deadline is close, or someone advised the author to stop
+  revising.
+- **Improvements: optional.** Better wording, an added clarifying clause, a stronger or softer framing.
+  Whether to make them depends on the page limit and the author's time; they can always be made later, and
+  skipping them will not get a paper rejected. Offer them as optional and do not repeat one the author
+  has declined.
+- **When to stop:** a version is ready when this pass finds no errors. Say so explicitly ("no errors:
+  ready to submit"). Do not describe a version as final, or tell the author to stop revising, while an
+  error remains; and do not use "ready" to dismiss improvements the author still wants to make.
+- **Later versions:** whenever the author edits the text again, compare the new version word by word with
+  the previous checked version (with all earlier fixes accepted) and check every change. Trimming for
+  length is the most common source of new errors: dropped commas, comparatives left without a referent
+  ("smaller effects" with the threshold cut), "than" phrases that no longer fit every item in a list, and
+  citations not updated after the reference list changed.
+
 ## Output
 Return the cleaned text plus a short change report: patterns removed (by type), claims softened or given
 evidence pointers, and any voice/venue notes. Confirm that no number, equation, or citation was altered.
@@ -380,4 +400,5 @@ If a research-model figure was drawn (Layer 7), give the paths of the SVG, PNG a
 hypotheses it shows, and note any limit from 7.3 that applies.
 End every finished version with a **Proofread log** (Layer 8): a table of location, original -> revised,
 and category (redundancy, grammar, word choice, consistency), followed by any items flagged for the
-author. If the pass found nothing, write "Proofread: no issues found"; never omit the log.
+author. Label each finding as an error (fixed) or an improvement (optional), per 8.6. If the pass found
+no errors, write "Proofread: no errors found" and say the version is ready; never omit the log.
