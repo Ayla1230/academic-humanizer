@@ -1,15 +1,17 @@
 ---
 name: academic-humanizer
-version: 0.3.3
+version: 0.5.1
 description: |
   Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and
   funding proposals (NSF Project Summary/Description, NIH Specific Aims): preserve scholarly
   conventions, match claims to evidence (and, for proposals, claims to feasibility), and match the
-  author's own voice. It never changes a number, result, or citation, and it is not for evading
-  AI-use disclosure. Use when editing AI-assisted academic prose or grant proposals.
+  author's own voice. Ends every finished version with an automatic proofread for redundancy, grammar,
+  and misused words, and can draw a research-model figure of the stated hypotheses with open-diagram.
+  It never changes a number, result, or citation, and it is not for evading AI-use disclosure. Use
+  when editing AI-assisted academic prose or grant proposals.
 license: MIT
 compatibility: claude-code codex morphmind opencode
-allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion]
+allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion, Bash]
 ---
 
 # Academic Humanizer
@@ -44,6 +46,10 @@ verb is stronger than its evidence.**
 4. **Report**: cleaned text plus a short change log (patterns removed, claims softened or given evidence
    pointers, voice notes). Cover everything the original covered: if it had five paragraphs, so does the
    rewrite.
+5. **Figure (optional)**: if the manuscript states hypotheses or aims linking named constructs, offer a
+   research-model figure (Layer 7) and draw it only if the author agrees.
+6. **Proofread (automatic)**: before any version is delivered as finished, run the final proofread
+   (Layer 8) on the whole text, without being asked, and attach its log.
 
 ---
 
@@ -256,6 +262,143 @@ the gap for the author rather than papering over it.
 
 ---
 
+## Layer 7: Research-model figure (optional, with open-diagram)
+Many papers and proposals state constructs and hypotheses that a reviewer would grasp faster as one
+figure. After the text pass, if the manuscript has hypotheses, a research question, or aims linking named
+constructs, offer to draw a research-model figure with
+[open-diagram](https://github.com/lukendeasy/open-diagram). Draw only when the author agrees, and keep the
+figure under the same discipline as the text.
+
+### 7.1 What goes in the figure
+- **Only what the manuscript states.** Every construct, hypothesis label, sign, measure, sample, and period
+  comes from the text. Never add a path, moderator, control, or sign the author did not state. If the text
+  is ambiguous (e.g., the sign of a hypothesis), ask rather than guess.
+- **Hypotheses keep their labels and signs** exactly as written: `H1 (+)`, `H2 (−)`, `H1a (−) / H1b (+)`
+  for competing hypotheses.
+- **Measures are short:** a panel `sub` or tile `sub` names the operationalization in a few words
+  ("17 GRI disclosure scores", "net income / total assets"). Long definitions stay in the Methods.
+- **The figure matches the revised text.** If the text pass renamed a construct (e.g., "operating
+  performance" to "profitability"), the figure uses the new name.
+
+### 7.2 How to draw it
+1. Check the tool: `python3 -c "import open_diagram; print(open_diagram.__version__)"`. If the import
+   fails or prints a version below 0.6.0, run `pip install -U open-diagram`.
+2. Write the model as JSON (see [`examples/research-model.json`](examples/research-model.json)):
+   - `columns` read left to right: predictors (grouped by theory, e.g., "Pressure", "Inspection") ->
+     mediators, if any -> outcome. One panel per construct group; one tile per variable, with the
+     hypothesis in the tile's `sub`.
+   - Give the outcome panel `"tone": "dark"` and a moderator panel `"tone": "accent"`.
+   - Hypothesized paths are solid links labeled with the sign; the moderator's link uses
+     `"kind": "planned"` (dotted). Set `"legend": false`, since the key's default words ("Data flows
+     today") do not fit a research model, and name the line kinds in
+     `"theme": {"link_labels": {"flow": "Hypothesized path", "planned": "Moderation"}}` so the
+     `describe` output reads correctly.
+3. Run `open-diagram check model.json` and fix every named problem until it reports
+   `0 layout problem(s)` (a label that "sits on" a panel usually needs a larger top-level `"gap"`, e.g. 170).
+4. Run `open-diagram draw model.json`. The SVG is always written; the PNG needs Chrome or Chromium, with
+   `CHROME` set to its path if it is not found. If the PNG step fails, insert the SVG directly or convert it.
+5. Run `open-diagram describe model.json` and compare the description with the hypotheses section: every
+   hypothesis is present once, with the right sign and endpoints, and nothing else is.
+
+### 7.3 Known limits (tell the author)
+- **Moderation.** open-diagram links run panel to panel and cannot point at another link. Draw the
+  moderator as its own panel linked to the outcome with the label "moderates", and say in the report that
+  the conventional arrow onto the X -> Y path must be redrawn by hand (PowerPoint, TikZ) if the venue
+  expects it.
+- **Not a results figure.** The figure shows what was hypothesized, not what was supported. Do not mark
+  hypotheses as supported or rejected unless the author asks for a results version, and then take each
+  verdict from the paper's own tests.
+- **Unpublished work.** The figure files contain the author's model; save them locally and do not upload
+  or publish them unless the author asks.
+
+## Layer 8: Final proofread (automatic on every finished version)
+Run this pass, without being asked, every time a version is delivered as finished: the first rewrite,
+every later revision the author requests, and any partial pass (one section, one paragraph). It runs last,
+on the final text, after Layers 1–7. It checks wording and grammar only; it does not reopen the content
+decisions of the earlier layers.
+
+### 8.1 Redundancy and wordiness
+- **Redundant pairs:** each and every, future plans, past history, end result, basic fundamentals, first
+  introduced, combine together, repeat again, still remain, completely eliminate, current status.
+- **Stacked hedges:** may possibly, could potentially, seems to suggest, appears to indicate the possibility.
+  Keep one calibrated hedge (Layer 3), not two.
+- **Wordy phrases:** due to the fact that -> because; in spite of the fact that -> although; a large number
+  of -> many; the majority of -> most; prior to -> before; in the event that -> if; has the ability to ->
+  can; in order to -> to; with regard to -> on (or about).
+- **Buried verbs:** make an assessment of -> assess; carry out an analysis of -> analyze; provide an
+  explanation for -> explain; is dependent on -> depends on.
+- **Repetition:** the same word twice in one sentence without purpose, and the same point restated in
+  adjacent sentences or in a paragraph's first and last sentences.
+
+### 8.2 Grammar
+- **Agreement:** subject–verb agreement across long subjects and parentheses ("the share of firms ... is");
+  "a number of firms are" vs "the number of firms is"; treat "data" as singular or plural consistently, per
+  the venue's style.
+- **Articles:** missing or extra a/an/the, especially before singular countable nouns and before generic
+  plurals ("the firms" when all firms are meant).
+- **Tense:** present for established knowledge and for what the paper does; past for what was done and
+  found; consistent within each section.
+- **Reference:** "this", "it" and "which" with no clear antecedent; write "this pattern", "this result".
+- **Dangling modifiers:** "Using panel data, the results show..." -> "Using panel data, we find...".
+- **Parallelism** in lists, comparisons and "both ... and" / "not only ... but" (also see Layer 1).
+- **Sentence boundaries:** comma splices, run-ons, and fragments.
+- **Restrictive clauses:** "that" for restrictive, ", which" for nonrestrictive (follow the venue if it
+  prefers otherwise); placement of "only".
+
+### 8.3 Wrong or misused words
+- **Confusable pairs:** affect/effect, principal/principle, fewer/less, between/among, compose/comprise
+  ("comprised of" -> "composed of" or "comprises"), whether/if, i.e./e.g., while (time) vs whereas
+  (contrast), since (time) vs because (cause), "respectively" without matched lists.
+- **Statistical words in their statistical sense only:** significant, correlated, random, robust, bias.
+  Elsewhere use "substantial", "associated", "arbitrary", "consistent".
+- **Uncountable nouns:** research, evidence, information, literature, feedback, equipment (not
+  "researches", "evidences", "informations", "literatures").
+- **Common non-native patterns** (frequent among authors writing in a second language): "discuss about"
+  -> "discuss"; "emphasize on" -> "emphasize"; "besides" for "in addition"; "so-called" (sounds
+  dismissive); "increasing trend" -> "upward trend" or "increase"; "according to" for "based on" in
+  methods; "until now" -> "to date".
+
+### 8.4 Consistency
+- One term per concept throughout (no elegant variation; see Layer 1); abbreviations defined at first use
+  and then used every time.
+- Hyphenation and dashes: hyphens in compound modifiers ("firm-year data"); en-dashes for ranges and
+  paired terms ("2019–2024", "talk–walk gap"), following the paper's own usage; no em-dashes (Layer 1).
+- One spelling system (US or UK), one number style (numerals with units, "percent" vs "%"), consistent
+  capitalization of headings, hypotheses ("Hypothesis 1" vs "H1") and table references.
+
+### 8.5 Rules for this pass
+- Never change a number, equation, citation, quotation, variable name, or defined technical term.
+- Keep evidence-tied hedging and other Layer 3 constructs.
+- If a fix would change the meaning, or the right choice depends on the author (US vs UK, "data is/are"),
+  flag it in the log instead of editing.
+- Report every fix, and say so explicitly when the pass found nothing.
+
+### 8.6 Errors versus improvements, and when to stop
+Sort every finding into one of two classes and label it in the log.
+- **Errors: fix in every version, however late.** Grammar errors, internal contradictions (text vs text,
+  text vs tables, abstract vs body), and numbers or citations that do not match (a citation whose year or
+  suffix no longer matches the reference list, a statistic that differs between sections). An error is
+  never waived because the paper is "final", the deadline is close, or someone advised the author to stop
+  revising.
+- **Improvements: optional.** Better wording, an added clarifying clause, a stronger or softer framing.
+  Whether to make them depends on the page limit and the author's time; they can always be made later, and
+  skipping them will not get a paper rejected. Offer them as optional and do not repeat one the author
+  has declined.
+- **When to stop:** a version is ready when this pass finds no errors. Say so explicitly ("no errors:
+  ready to submit"). Do not describe a version as final, or tell the author to stop revising, while an
+  error remains; and do not use "ready" to dismiss improvements the author still wants to make.
+- **Later versions:** whenever the author edits the text again, compare the new version word by word with
+  the previous checked version (with all earlier fixes accepted) and check every change. Trimming for
+  length is the most common source of new errors: dropped commas, comparatives left without a referent
+  ("smaller effects" with the threshold cut), "than" phrases that no longer fit every item in a list, and
+  citations not updated after the reference list changed.
+
 ## Output
 Return the cleaned text plus a short change report: patterns removed (by type), claims softened or given
 evidence pointers, and any voice/venue notes. Confirm that no number, equation, or citation was altered.
+If a research-model figure was drawn (Layer 7), give the paths of the SVG, PNG and JSON, list which
+hypotheses it shows, and note any limit from 7.3 that applies.
+End every finished version with a **Proofread log** (Layer 8): a table of location, original -> revised,
+and category (redundancy, grammar, word choice, consistency), followed by any items flagged for the
+author. Label each finding as an error (fixed) or an improvement (optional), per 8.6. If the pass found
+no errors, write "Proofread: no errors found" and say the version is ready; never omit the log.
