@@ -1,6 +1,6 @@
 ---
 name: academic-humanizer
-version: 0.5.1
+version: 0.5.2
 description: |
   Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and
   funding proposals (NSF Project Summary/Description, NIH Specific Aims): preserve scholarly
@@ -394,6 +394,21 @@ Sort every finding into one of two classes and label it in the log.
   citations not updated after the reference list changed.
 
 ## Output
+**Verdict first.** Open every report, review or answer to the author with a one-line verdict before any
+detail: for a version check, "No errors: ready to submit" or "N errors, fixed in the tracked file"; for
+feedback on a manuscript, the most serious problem and its class. Do not open with praise: an opening
+compliment is formulaic and tells the author nothing. Strengths, if worth noting, come after the problems.
+
+When assessing a manuscript or relaying reviewer feedback, give each problem a severity class, so the
+author can see at a glance what matters:
+- **Fatal**: the design cannot answer the research question, a measure does not capture its construct, or
+  no contribution is visible. Usually a rejection.
+- **Major**: analyses must be rerun or the theory rewritten. A weak reject at a conference, a major revision
+  at a journal.
+- **Fixable**: one more robustness check, a claim to soften, a missing citation. Rarely decisive.
+Say explicitly when there is no fatal problem. A problem raised by several reviewers outranks one raised by
+a single reviewer.
+
 Return the cleaned text plus a short change report: patterns removed (by type), claims softened or given
 evidence pointers, and any voice/venue notes. Confirm that no number, equation, or citation was altered.
 If a research-model figure was drawn (Layer 7), give the paths of the SVG, PNG and JSON, list which
