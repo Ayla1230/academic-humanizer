@@ -55,7 +55,7 @@ Answer: [paste]
 - Huang, J., Chen, X., Mishra, S., Zheng, H. S., Yu, A. W., Song, X., & Zhou, D. (2024). Large language
   models cannot self-correct reasoning yet. ICLR 2024. arXiv:2310.01798.
 - Panickssery, A., Bowman, S. R., & Feng, S. (2024). LLM evaluators recognize and favor their own
-  generations. arXiv:2404.13076.
+  generations. NeurIPS 2024. arXiv:2404.13076.
 - Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., & Yao, S. (2023). Reflexion: Language agents with
   verbal reinforcement learning. NeurIPS 2023.
 
