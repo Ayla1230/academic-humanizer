@@ -1,6 +1,6 @@
 ---
 name: academic-humanizer
-version: 0.5.3
+version: 0.5.4
 description: |
   Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and
   funding proposals (NSF Project Summary/Description, NIH Specific Aims): preserve scholarly
@@ -407,6 +407,20 @@ Sort every finding into one of two classes and label it in the log.
 - **Hedging that matches the evidence is not a style problem.** Before calling hedges too dense, check
   whether each one corresponds to a specification or result that does not support a stronger claim. If it
   does, leave it; removing it creates an over-claim.
+
+### 8.8 Evidence before claims
+Do not say "no errors", "fixed", "unchanged" or "verified" until evidence supports it, and name the
+evidence. Rereading your own output in the same conversation is not evidence.
+- **What counts:** a word-level diff of the versions; the accepted-text comparison after tracked changes; a
+  validation script that ran and passed; a number recomputed from its inputs; a citation matched against
+  the reference list; a fact read in its primary source (official document, original paper), not in a
+  summary.
+- **What does not count:** "looks fine", "should pass", "I checked it", or the model's own confirmation.
+- **Say what could not be checked.** If a number comes from data you do not have, state that it was not
+  verified instead of implying that it was.
+- **Second look for high-stakes claims.** When a verdict matters (final version, submission), re-check
+  from scratch without the earlier conclusion in view, or have a different model review the text
+  anonymously; see `references/blind-check.md` for prompts.
 
 ## Output
 **Verdict first.** Open every report, review or answer to the author with a one-line verdict before any
