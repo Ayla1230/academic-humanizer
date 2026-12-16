@@ -105,10 +105,11 @@ personalized, not a one-size-fits-all filter.
 
 ## How it works
 
-Eight layers: general AI-tell catalog → academic-specific tells → preserve scholarly conventions →
+Nine layers: general AI-tell catalog → academic-specific tells → preserve scholarly conventions →
 claim↔evidence matching → voice/venue calibration → funding-proposal mode (NSF/NIH structure,
 first-page primacy, claim↔feasibility) → an optional research-model figure (open-diagram) → an
-automatic final proofread. The audit→rewrite loop is defined in [`SKILL.md`](SKILL.md).
+automatic final proofread → an on-request hypothesis review that diagnoses direction, mechanism and
+construct–measure fit without rewriting the hypotheses. The audit→rewrite loop is defined in [`SKILL.md`](SKILL.md).
 
 ## References
 

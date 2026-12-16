@@ -1,12 +1,13 @@
 ---
 name: academic-humanizer
-version: 0.5.4
+version: 0.6.0
 description: |
   Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and
   funding proposals (NSF Project Summary/Description, NIH Specific Aims): preserve scholarly
   conventions, match claims to evidence (and, for proposals, claims to feasibility), and match the
   author's own voice. Ends every finished version with an automatic proofread for redundancy, grammar,
-  and misused words, and can draw a research-model figure of the stated hypotheses with open-diagram.
+  and misused words, can review the hypotheses as stated (direction, mechanism, construct–measure fit)
+  without rewriting them, and can draw a research-model figure of the stated hypotheses with open-diagram.
   It never changes a number, result, or citation, and it is not for evading AI-use disclosure. Use
   when editing AI-assisted academic prose or grant proposals.
 license: MIT
@@ -50,6 +51,8 @@ verb is stronger than its evidence.**
    research-model figure (Layer 7) and draw it only if the author agrees.
 6. **Proofread (automatic)**: before any version is delivered as finished, run the final proofread
    (Layer 8) on the whole text, without being asked, and attach its log.
+7. **Hypothesis review (on request)**: when the author asks for a review of the theory or hypotheses, or
+   for a reviewer-style assessment of the manuscript, run Layer 9. It diagnoses; it does not rewrite.
 
 ---
 
@@ -421,6 +424,48 @@ evidence. Rereading your own output in the same conversation is not evidence.
 - **Second look for high-stakes claims.** When a verdict matters (final version, submission), re-check
   from scratch without the earlier conclusion in view, or have a different model review the text
   anonymously; see `references/blind-check.md` for prompts.
+
+## Layer 9: Hypothesis review (diagnostic, on request)
+Run this layer when the author asks about the hypotheses or theory, or asks for a reviewer-style
+assessment. It reviews each hypothesis as stated and reports problems; it never rewrites a hypothesis,
+changes its direction, or adds one.
+
+### 9.1 Checks for each hypothesis
+- **Direction is argued, and the opposite is addressed.** Is there a reason for the predicted sign, and
+  is there a plausible opposite prediction the text does not mention (for example, controversies could
+  prompt substantive responses rather than symbolic ones)? An unaddressed opposite prediction is the
+  most common reviewer objection.
+- **One mechanism per hypothesis.** Does the argument mix mechanisms that predict the same sign for
+  different reasons (for example, *selection*: only firms that can pass a check buy it, and *treatment*:
+  the check changes behavior)? If so, a null or reversed result cannot say which mechanism failed.
+- **Construct matches measure.** Does the hypothesis argue about the same thing the measure captures
+  (for example, an argument about the *accuracy* of claims tested with a measure of disclosure
+  *completeness*)? Name both sides of any mismatch.
+- **Theory lens is consistent.** Does the hypothesis rest on the paper's stated theory, or borrow
+  another (for example, agency theory inside an institutional-theory paper)? Borrowing is fine if said
+  explicitly.
+- **Comparison group fits the claim.** Does the test compare the groups the argument is about, or does
+  selection into the comparison group carry part of the effect (for example, voluntary reporters as the
+  baseline for a mandate effect)?
+- **Scope of the measure matches the scope of the argument** (for example, social and governance events
+  predicting a gap built mostly from environmental certifications).
+
+### 9.2 Reporting
+- Give a verdict first (Output), then each hypothesis with its problems classed as fatal, major, or
+  fixable, and quote the sentence the problem sits in.
+- Say what the manuscript already does about each problem (a robustness test, a limitation, a later
+  design), following 8.7.
+- Separate what can be fixed now from what belongs in a later version, and state the word cost of any
+  change against the venue limit.
+
+### 9.3 HARKing guard
+- **Never change hypotheses after results are known** to fit them: no reversed signs, no new
+  hypotheses, no competing hypotheses invented after the fact, no silent narrowing of scope.
+- What may be added after results, if the author wants: a clearly labeled paragraph on an alternative
+  view or mechanism, in the theory or discussion section, stating that it was added after the results
+  (or in response to reviewers). Prefer the discussion section.
+- If the hypotheses were registered or listed in a dated analysis plan, treat them as fixed text; review
+  them only to inform the discussion and a future study.
 
 ## Output
 **Verdict first.** Open every report, review or answer to the author with a one-line verdict before any
