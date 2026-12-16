@@ -1,6 +1,6 @@
 ---
 name: academic-humanizer
-version: 0.5.4
+version: 0.6.0
 description: |
   Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and
   funding proposals (NSF Project Summary/Description, NIH Specific Aims): preserve scholarly
@@ -94,6 +94,9 @@ rollout (Section 4).*
 
 ### 2.4 Novelty padding
 **Watch:** "novel" used more than once per section; "to the best of our knowledge"; "for the first time".
+*Convention note:* writing textbooks teach "to the best of our knowledge" as the standard hedge on a
+novelty claim. Flag it in the log; keep it, at most once per paper, if the author wants it and the claim
+was checked against the literature.
 **Before:** *We propose a novel framework and, to the best of our knowledge, are the first to study this.*
 **After:** *We study online calibration under delayed labels, which prior calibration work (offline) does
 not address.*
@@ -101,6 +104,9 @@ not address.*
 ### 2.5 Formulaic openers
 **Watch:** "In recent years, X has attracted increasing attention"; "With the rapid development of...";
 "Despite recent advances,...".
+*Convention note:* writing textbooks recommend "In recent years, there has been an increasing interest
+in ..." for the opening of an introduction. It is so frequent in AI drafts that reviewers notice it, so
+flag it and offer a content-first opener, but keep it if the author chooses it.
 **Before:** *In recent years, tabular deep learning has attracted increasing attention.*
 **After:** *Tabular deep learning has a structural limitation: most models discard feature-type metadata
 and must relearn it from data.*
@@ -156,6 +162,9 @@ A general humanizer flattens legitimate scholarly constructs. Keep them.
 - **First-person plural "we"** is standard; do not rewrite to avoid it.
 - **Semicolons and an occasional triple** are fine in moderation. Em-dashes are the exception: remove
   them entirely (Layer 1), recasting with commas, colons, parentheses, or separate sentences.
+  *Convention note:* style guides allow an em-dash to set off a point for emphasis; this skill removes
+  them because AI drafts overuse them. If the author wants one, keep it, list it in the log, and keep the
+  count low.
 - **Formal definitions, named methods/metrics, technical terms, equations, and symbols** stay verbatim.
 - **Never invent, drop, or alter a number, equation, or citation.** Same content; preserve every cite key.
 
@@ -337,7 +346,8 @@ decisions of the earlier layers.
 - **Articles:** missing or extra a/an/the, especially before singular countable nouns and before generic
   plurals ("the firms" when all firms are meant).
 - **Tense:** present for established knowledge and for what the paper does; past for what was done and
-  found; consistent within each section.
+  found; consistent within each section. Section-specific tense conventions (citations, purpose
+  statements, methods, results, discussion, abstract) are in the separate `section-conventions` skill.
 - **Reference:** "this", "it" and "which" with no clear antecedent; write "this pattern", "this result".
 - **Dangling modifiers:** "Using panel data, the results show..." -> "Using panel data, we find...".
 - **Parallelism** in lists, comparisons and "both ... and" / "not only ... but" (also see Layer 1).
@@ -421,6 +431,48 @@ evidence. Rereading your own output in the same conversation is not evidence.
 - **Second look for high-stakes claims.** When a verdict matters (final version, submission), re-check
   from scratch without the earlier conclusion in view, or have a different model review the text
   anonymously; see `references/blind-check.md` for prompts.
+
+### 8.9 Flow and academic register
+Checks that matter most for authors whose first language is not English, especially Chinese. They are
+improvements unless they break grammar or meaning (8.6).
+- **Old-to-new order.** Start a sentence with information the reader already has and end it with the new
+  point. Tie sentences together by repeating a word (or a derived form), by picking up the end of the
+  previous sentence, or with *this/these* + a summary noun (*trend, problem, pattern, approach, change,
+  result*). The noun signals stance: "this problem" and "this change" tell the reader different things.
+  When old-to-new cannot be kept, use one logical connector (not a chain of them; 2.6).
+- **Choose the voice for flow.** Use active or passive so that old information comes first. In
+  procedures, the passive keeps the focus on the steps. "By + a person" is rare outside the history of a
+  field; "by + a process" should say what the process is (*improved by training* -> *improved by
+  requiring two short courses a year*).
+- **Linked passives can be ambiguous.** *Firms are selected and interviewed* may mean the same firms or
+  different ones; write *the selected firms are interviewed*, or add *then* for a sequence.
+- **Point first.** Open each paragraph with its topic sentence, and state a claim before its background.
+  Chinese drafts often build up context and give the point last. Flag a buried point and suggest the
+  reordered sentence; move sentences only if the author asks, and never across sections. Put long modifiers after the noun: English branches to the right
+  (*firms that report under the mandate and obtain assurance*), so a stack of modifiers before the noun
+  reads as translated.
+- **Negation:** *did not yield any* -> *yielded no*; *did not ... much* -> *little*; *not ... many* ->
+  *few*.
+- **Register:** no contractions; no *you* (use the passive or name the reader); no direct questions in
+  running text (*Why has inequality risen?* -> *Many studies ask why inequality has risen.*); no *etc.*
+  or *and so forth* in a list: name the remaining category instead.
+- **Mid-position adverbs.** Put *originally, later, also, generally, possibly* before the main verb or
+  after the first auxiliary (*was originally developed*, *was later adapted*). At the end of a sentence an
+  adverb reads as an afterthought or as doubt, and it takes the end position that should carry the new
+  information.
+- **Articles, step by step.** Is the noun meant in a specific sense? Then *the*. If general: countable ->
+  plural with no article, or *a/an* + singular; uncountable -> no article. First mention takes *a/an*,
+  later mentions *the*; *the* also when a following phrase or clause specifies the noun.
+- **Definitions.** A sentence definition names a class and then what distinguishes the term within it
+  (*An assurance engagement is a review in which an independent provider checks reported figures against
+  records*). Do not use the term inside its own definition, avoid "X is when/where", and, if definitions
+  compete, say which one the paper adopts.
+
+Sources for 8.9 and for the `section-conventions` skill: the graduate course "English Writing" (9163),
+2026, and the textbooks it draws on: Swales and Feak (2012), *Academic Writing for Graduate Students*
+(3rd ed.); Weissberg and Buker (2005), *Writing Up Research*; Gastel and Day (2022), *How to Write and
+Publish a Scientific Paper*; Silvia (2018), *Write It Up*; and Liao (2019, 2020) on research-paper writing
+in English for Chinese-speaking authors. Rules are paraphrased and the examples are our own.
 
 ## Output
 **Verdict first.** Open every report, review or answer to the author with a one-line verdict before any
