@@ -1,6 +1,6 @@
 ---
 name: academic-humanizer
-version: 0.6.0
+version: 0.6.1
 description: |
   Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and
   funding proposals (NSF Project Summary/Description, NIH Specific Aims): preserve scholarly
@@ -451,6 +451,15 @@ improvements unless they break grammar or meaning (8.6).
   reordered sentence; move sentences only if the author asks, and never across sections. Put long modifiers after the noun: English branches to the right
   (*firms that report under the mandate and obtain assurance*), so a stack of modifiers before the noun
   reads as translated.
+- **Linking words by grammatical type.** A *subordinator* (*although, even though, because, since,
+  while, whereas*) needs a main clause: *Although assurance is voluntary.* alone is a fragment. A
+  *sentence connector* (*however, nevertheless, therefore, as a result, consequently, thus, in contrast,
+  on the other hand, in other words, for example, in fact*) starts an independent clause, so it cannot join
+  two sentences with a comma: *Talk rose, however walk did not* -> *Talk rose; however, walk did not.* A
+  *phrase linker* (*in addition to, despite, in spite of, because of, due to, as a result of, unlike*) takes a
+  noun phrase, not a clause: *despite the gap is large* -> *despite the large gap* or *although the gap is
+  large*. *On the contrary* rejects the statement just made; for a contrast between two things, use *in
+  contrast* (a frequent slip when translating 相反地).
 - **Negation:** *did not yield any* -> *yielded no*; *did not ... much* -> *little*; *not ... many* ->
   *few*.
 - **Register:** no contractions; no *you* (use the passive or name the reader); no direct questions in
