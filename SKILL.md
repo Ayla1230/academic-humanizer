@@ -338,6 +338,8 @@ decisions of the earlier layers.
   explanation for -> explain; is dependent on -> depends on.
 - **Repetition:** the same word twice in one sentence without purpose, and the same point restated in
   adjacent sentences or in a paragraph's first and last sentences.
+  The separate `repetition-trim` skill runs before this pass on every version: it deletes repeated
+  description that changes nothing and repairs the flow; this pass then proofreads the result.
 
 ### 8.2 Grammar
 - **Agreement:** subject–verb agreement across long subjects and parentheses ("the share of firms ... is");
